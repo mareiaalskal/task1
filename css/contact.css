@@ -1,187 +1,334 @@
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 :root {
-    --background: #19191b;
-    --primary: #5454d4;
-    --text: #ffffff;
-    --secondary-text: #b0b0b5;
+  --background: #19191b;
+  --primary: #5454d4;
+  --text: #ffffff;
+  --secondary-text: #b0b0b5;
 }
 
 body {
-    margin: 0;
-    background-color: var(--background);
-    color: var(--text);
-    font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
 }
 
 /* Contact Section */
 .contact-section {
-    position: relative;
-    min-height: 480px;
-    padding: 80px 8.5%;
+  position: relative;
+  min-height: 480px;
+  padding: 80px 8.5%;
 }
 
 /* الأيقونة العلوية */
 .contact-icon-top {
-    position: absolute;
-    top: 70px;
-    right: 8.5%;
-    width: 50px;
-    height: 50px;
-    object-fit: contain;
+  position: absolute;
+  top: 70px;
+  right: 8.5%;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
 }
 
 /* العنوان والزر */
 .contact-content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 30px;
-    margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+  margin-top: 60px;
 }
 
 .contact-content h2 {
-    font-size: 42px;
-    line-height: 1.4;
-    font-weight: 700;
-    margin: 0;
+  font-size: 42px;
+  line-height: 1.4;
+  font-weight: 700;
+  margin: 0;
 }
 
 /* زر التواصل */
 .contact-btn {
-    background-color: var(--primary);
-    color: var(--text);
-    border: none;
-    border-radius: 5px;
-    padding: 16px 28px;
-    font-size: 16px;
-    font-family: inherit;
-    cursor: pointer;
+  background-color: var(--primary);
+  color: var(--text);
+  border: none;
+  border-radius: 5px;
+  padding: 16px 28px;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 /* الأيقونة السفلية */
 .contact-icon-bottom {
-    position: absolute;
-    left: 8.5%;
-    bottom: 25px;
-    width: 50px;
-    height: 50px;
-    object-fit: contain;
+  position: absolute;
+  left: 8.5%;
+  bottom: 25px;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
 }
 
 /* Footer */
 .footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    padding: 30px 8.5%;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 30px 8.5%;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* اللوغو */
 .footer-logo img {
-    display: block;
-    width: 130px;
-    height: auto;
+  display: block;
+  width: 130px;
+  height: auto;
 }
 
 /* الروابط */
 .footer-links {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
 }
 
 .footer-links a {
-    color: var(--secondary-text);
-    text-decoration: none;
-    font-size: 14px;
+  color: var(--secondary-text);
+  text-decoration: none;
+  font-size: 14px;
 }
 
 /* حقوق النشر */
 .copyright {
-    color: var(--secondary-text);
-    font-size: 14px;
-    margin: 0;
-    white-space: nowrap;
+  color: var(--secondary-text);
+  font-size: 14px;
+  margin: 0;
+  white-space: nowrap;
+}
+/* Hide Form */
+.form-section {
+  display: none;
+}
+
+/* Show Form */
+.form-section.show {
+  display: block;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
+  /* Contact Section */
+  .contact-section {
+    min-height: auto;
+    padding: 40px 6%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
 
-    /* Contact Section */
-    .contact-section {
-        min-height: auto;
-        padding: 40px 6%;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 25px;
-    }
+  .contact-icon-top,
+  .contact-icon-bottom {
+    position: static;
+    width: 40px;
+    height: 40px;
+  }
 
-    /* إلغاء التموضع المطلق للأيقونات */
-    .contact-icon-top,
-    .contact-icon-bottom {
-        position: static;
-        width: 40px;
-        height: 40px;
-    }
+  /* العنوان والزر */
+  .contact-content {
+    order: 1;
+    margin-top: 0;
+    gap: 25px;
+  }
 
-    /* العنوان والزر */
-    .contact-content {
-        order: 1;
-        margin-top: 0;
-        gap: 25px;
-    }
+  .contact-content h2 {
+    font-size: 28px;
+    line-height: 1.4;
+  }
 
-    .contact-content h2 {
-        font-size: 28px;
-        line-height: 1.4;
-    }
+  .contact-icon-top {
+    order: 2;
+  }
 
-    .contact-icon-top {
-        order: 2;
-    }
+  .contact-icon-bottom {
+    order: 3;
+  }
 
-    .contact-icon-bottom {
-        order: 3;
-    }
+  /* Footer */
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 30px 6%;
+  }
 
-    /* Footer */
-    .footer {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 25px;
-        padding: 30px 6%;
-    }
+  .footer-logo {
+    order: 1;
+  }
 
-    .footer-logo {
-        order: 1;
-    }
+  .footer-logo img {
+    width: 110px;
+  }
 
-    .footer-logo img {
-        width: 110px;
-    }
+  .footer-links {
+    order: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
 
-    /* الروابط تحت بعض */
-    .footer-links {
-        order: 2;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
-    }
+  .copyright {
+    order: 3;
+    white-space: normal;
+    font-size: 12px;
+  }
+}
 
-    /* حقوق النشر آخر شي */
-    .copyright {
-        order: 3;
-        white-space: normal;
-        font-size: 12px;
-    }
+/* Contact Button Link */
+.contact-content .contact-btn {
+  display: inline-block;
+  text-decoration: none;
+}
 
+/* Contact Form Section */
+.form-section {
+  padding: 70px 8.5%;
+  background-color: #222226;
+}
+
+.form-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.form-heading h2 {
+  font-size: 42px;
+  margin: 0 0 15px;
+}
+
+.form-heading p {
+  color: var(--secondary-text);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Form */
+.contact-form {
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form-row {
+  display: flex;
+  gap: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.form-group label {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 16px;
+  background-color: #19191b;
+  border: 1px solid #44444a;
+  border-radius: 6px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #77777e;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+/* Send Button */
+.send-btn {
+  align-self: flex-start;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 16px 30px;
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.send-btn:hover {
+  background-color: #4141b5;
+}
+
+/* Form Responsive */
+@media (max-width: 768px) {
+  .form-section {
+    padding: 45px 6%;
+  }
+
+  .form-heading {
+    text-align: left;
+    margin-bottom: 30px;
+  }
+
+  .form-heading h2 {
+    font-size: 30px;
+  }
+
+  .form-heading p {
+    font-size: 14px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .contact-form {
+    gap: 22px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 14px;
+  }
+
+  .send-btn {
+    width: 100%;
+    text-align: center;
+  }
 }
